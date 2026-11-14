@@ -45,6 +45,18 @@ order: 1
 
 - [x] akira
 
+### takashi yamazaki
+- [x] godzilla minus one*
+- [x] godzilla minus zero*
+
+### wes anderson
+- [x] isle of dogs*
+- [x] the darjeeling limited*
+- [x] the royal tenenbaums
+- [x] the grand budapest hotal
+- [x] moonrise kingdom
+- [x] the french dispatch
+
 ### isabella rossellini
 
 - [x] green porno*
@@ -56,6 +68,9 @@ order: 1
 ### alexander korda
 
 - [x] the thief of bagdad*
+
+### rafael manuel
+- [x] filipiñana
 
 ### david lean
 

@@ -1,5 +1,5 @@
 ---
-title: (in-progress) New Beginnings
+title: New Beginnings
 date: 2026-11-06 20:00
 summary: Building the world & establishing baselines
 thread: multiagent-island
@@ -10,8 +10,8 @@ project: multiagent-island
 ## Why I built this thing
 ### The real reasons that started it
 In a nutshell:
-- I freaking love Animal Crossing New Horizons
-- I also freaking love complex systems (although my graduate research has been
+- I love Animal Crossing New Horizons
+- I also love complex systems (although my graduate research has been
 closer to computational social science, so far)
 - Multi-agent systems and cooperative AI has been suggested to me as a field of 
 research by fellow Filipinos more established in the AI safety field, and I thought, "ooh, yeah that's interesting"
@@ -87,3 +87,10 @@ properly set up memory, learning, and mind-body coordination if:
 - failed actions decrease over time
 - agents _eventually_ learn chained actions, i.e. "I need wood, which I get from chopping 
 down trees, which limits the amount of wood I can get in the future. Therefore I must plant trees"
+
+I am doing a test run across multiple days to work out all the kinks, specifically
+to make sure that all the information an agent would need has been accessible 
+at one point. Memory, learning, and information sharing will be separate  
+things to consider too, so I probably have to think about making relevant 
+information accessible all the time. I write about what I've learned in this test
+run [here](https://harjonillo.github.io/journal/multiagent-island-002-test-run-learnings/). 
