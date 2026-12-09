@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { ART_MEDIA } from '../lib/art';
 import Base from '../layouts/Base.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import ArtGallery from '../components/islands/ArtGallery.tsx';
@@ -12,6 +13,10 @@ const pieces = (await getCollection('art')).map((piece) => ({
   year: piece.data.year,
   image: piece.data.image?.src,
 }));
+
+// Filter buttons: every medium in use, in the schema's order.
+const used = new Set(pieces.flatMap((piece) => piece.medium));
+const media = ART_MEDIA.filter((m) => used.has(m));
 ---
 
 <Base
@@ -21,6 +26,6 @@ const pieces = (await getCollection('art')).map((piece) => ({
   <Eyebrow>Off hours</Eyebrow>
   <h1 class="page-title">Art</h1>
 
-  <ArtGallery client:visible pieces={pieces} />
+  <ArtGallery client:visible pieces={pieces} media={media} />
 
 </Base>

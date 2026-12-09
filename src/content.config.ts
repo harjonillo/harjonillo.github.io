@@ -1,6 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro:schema';
 import { glob } from 'astro/loaders';
+import { ART_MEDIA } from './lib/art';
 
 const jobs = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/jobs' }),
@@ -154,7 +155,12 @@ const art = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      medium: z.enum(['ink', 'watercolor', 'acrylic', 'oil', 'digital']),
+      // One or more of ART_MEDIA — what it's made with and what it's on:
+      // `medium: oil` or `medium: [graphite, ink, paper]`. Always a list
+      // once loaded.
+      medium: z
+        .union([z.enum(ART_MEDIA), z.array(z.enum(ART_MEDIA)).nonempty()])
+        .transform((m) => (Array.isArray(m) ? m : [m])),
       year: z.number().optional(),
       image: image().optional(),
     }),

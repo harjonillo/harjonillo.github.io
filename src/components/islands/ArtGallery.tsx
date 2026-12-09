@@ -2,25 +2,33 @@ import { useRef, useState } from 'react';
 
 export type ArtPiece = {
   title: string;
-  medium: 'ink' | 'watercolor' | 'acrylic' | 'oil' | 'digital';
+  // Media and surfaces, e.g. ['acrylic', 'paper'] — never empty.
+  medium: string[];
   year?: number;
   image?: string;
 };
 
-const FILTERS = ['all', 'ink', 'watercolor', 'acrylic', 'oil', 'digital'] as const;
-type Filter = (typeof FILTERS)[number];
-
-// Stand-in swatches until real scans land (see brief §10, step 6).
-const FALLBACK: Record<ArtPiece['medium'], string> = {
+// Stand-in swatches for pieces without an image, keyed by first medium.
+const FALLBACK: Record<string, string> = {
+  graphite: '#4A4A4F',
   ink: '#364958',
   watercolor: '#55828B',
   acrylic: '#473D3D',
   oil: '#5E504F',
   digital: '#3E5C6B',
 };
+const swatch = (piece: ArtPiece) => FALLBACK[piece.medium[0]] ?? '#473D3D';
+const label = (piece: ArtPiece) => piece.medium.join(' + ');
 
-export default function ArtGallery({ pieces }: { pieces: ArtPiece[] }) {
-  const [filter, setFilter] = useState<Filter>('all');
+export default function ArtGallery({
+  pieces,
+  media,
+}: {
+  pieces: ArtPiece[];
+  // Filter buttons, in display order — only media some piece actually uses.
+  media: string[];
+}) {
+  const [filter, setFilter] = useState('all');
   const [active, setActive] = useState<ArtPiece | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -30,12 +38,12 @@ export default function ArtGallery({ pieces }: { pieces: ArtPiece[] }) {
   };
   const close = () => dialogRef.current?.close();
 
-  const shown = pieces.filter((p) => filter === 'all' || p.medium === filter);
+  const shown = pieces.filter((p) => filter === 'all' || p.medium.includes(filter));
 
   return (
     <>
       <div className="art-filters" role="group" aria-label="Filter by medium">
-        {FILTERS.map((f) => (
+        {['all', ...media].map((f) => (
           <button
             key={f}
             className={filter === f ? 'on' : ''}
@@ -50,15 +58,15 @@ export default function ArtGallery({ pieces }: { pieces: ArtPiece[] }) {
       <div className="art-grid">
         {shown.map((piece) => (
           <button
-            key={`${piece.medium}-${piece.title}`}
+            key={`${label(piece)}-${piece.title}`}
             className="art-item"
             style={{
-              backgroundColor: FALLBACK[piece.medium],
+              backgroundColor: swatch(piece),
               backgroundImage: piece.image ? `url(${piece.image})` : undefined,
             }}
             onClick={() => open(piece)}
           >
-            {piece.medium} · {piece.title}
+            {label(piece)} · {piece.title}
           </button>
         ))}
       </div>
@@ -77,11 +85,11 @@ export default function ArtGallery({ pieces }: { pieces: ArtPiece[] }) {
             {active.image ? (
               <img src={active.image} alt={active.title} />
             ) : (
-              <div className="lightbox-swatch" style={{ background: FALLBACK[active.medium] }} />
+              <div className="lightbox-swatch" style={{ background: swatch(active) }} />
             )}
             <figcaption>
               <span className="meta">
-                {active.medium}
+                {label(active)}
                 {active.year ? ` · ${active.year}` : ''}
               </span>
               <p>{active.title}</p>
