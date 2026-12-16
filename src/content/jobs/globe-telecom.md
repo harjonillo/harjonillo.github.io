@@ -7,7 +7,7 @@ tags: [geospatial, Python, Tableau]
 order: 4
 ---
 
-- Developed an algorithm to spatially aggregate cell-site activity and
-  features from raw coordinates.
-- Presented spatial analysis findings to senior leadership through Tableau
-  dashboards.
+- Developed an algorithm that spatially aggregates cell-site activity and
+  features by geographic coordinates.
+- Built Tableau dashboards and presented spatial analysis findings to senior
+  leadership.

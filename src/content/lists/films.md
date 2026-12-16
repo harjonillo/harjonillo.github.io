@@ -85,7 +85,12 @@ order: 1
 
 - [x] arrival*
 - [x] blade runner 2049*
-- [x] dune parts 1 & 2*
+- [x] dune parts 1-3*
+- [x] sicario
+
+### chloé zhao
+
+- [x] hamnet*
 
 ### rené laloux
 

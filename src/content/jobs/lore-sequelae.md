@@ -7,10 +7,15 @@ tags: [NLP, topic models, GCP, Airflow]
 order: 3
 ---
 
-- Designed and productionized topic models that distill community
-  conversations on the Lore Health platform into featured central ideas.
-- Built models describing how conversations evolve — abstract vs. concrete
-  ideas, sharing an experience vs. asking for others'.
-- Automated human-in-the-loop annotation and data pipelines with Snorkel,
-  SQL Server, and Airflow, working alongside writers and developers.
+- Developed and productionized embeddings-based topic models that distill
+  user-generated posts on the Lore Health platform into featured central
+  ideas.
+- Built text features that distinguish reflection from plain observation,
+  grounded in construal-level theory and published word-level concreteness
+  ratings — a cheaper, deterministic alternative to prompting an LLM.
+- Built and iterated on models of narrative type — sharing an experience vs.
+  asking for others' — to inform how conversations evolve on the platform.
+- Automated manual file-to-SQL Server transfers, and worked with developers
+  and writers on human-in-the-loop annotation and modeling workflows in
+  Snorkel.
 - Contributed to internal text-processing and cloud utility packages.

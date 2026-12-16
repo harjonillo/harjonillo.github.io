@@ -9,10 +9,16 @@ interface Props {
 
 const { job } = Astro.props;
 const { Content } = await render(job);
+
+// Show years only ("Dec 2024" → "2024"); "present" passes through.
+const yearOnly = (s: string) => s.match(/\d{4}/)?.[0] ?? s;
+const start = yearOnly(job.data.start);
+const end = yearOnly(job.data.end);
+const period = start === end ? start : `${start} — ${end}`;
 ---
 
 <div class="job">
-  <div class="meta">{job.data.start} — {job.data.end}</div>
+  <div class="meta">{period}</div>
   <div>
     <h3>{job.data.company}</h3>
     <p class="role">{job.data.role}</p>

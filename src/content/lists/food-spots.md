@@ -46,6 +46,7 @@ _all starred, i think i just really like pizza._
 - [ ] super uncle claypot
 - [x] mantra
 - [x] brick corner*
+- [x] china blue*
 
 ### mexican
 
