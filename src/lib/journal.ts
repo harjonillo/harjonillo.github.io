@@ -6,7 +6,7 @@ export type JournalEntry = CollectionEntry<'journal'>;
  * Threads an entry may belong to. A `thread` not listed here fails the build,
  * so a typo can't quietly create a new filter chip. Add a line to start a thread.
  */
-export const THREADS = ['meta', 'multiagent-island', 'bluedot', 'design'] as const;
+export const THREADS = ['meta', 'multiagent-island', 'bluedot', 'design', 'reading-list'] as const;
 
 /** Drafts show in `npm run dev` and are left out of production builds. */
 const showDrafts = !import.meta.env.PROD;

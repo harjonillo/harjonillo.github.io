@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import EarlyToggle from '../components/EarlyToggle.astro';
 import CurrentCard from '../components/CurrentCard.astro';
 import CertificateEntry from '../components/CertificateEntry.astro';
 import EducationEntry from '../components/EducationEntry.astro';
@@ -52,6 +53,9 @@ const yearOf = (s?: string): number => {
 };
 
 const hasCerts = certificates.length > 0;
+// Entries with `collapsed: true` (high school and earlier) stay hidden until
+// the "+" at the end of the timeline is clicked.
+const hasEarly = education.some((entry) => entry.data.collapsed);
 // Newest end-year sits at the top of the axis (y = 0).
 const maxYear = Math.max(
   CURRENT_YEAR,
@@ -102,7 +106,8 @@ const maxYear = Math.max(
           <div class="tl-col tl-edu">
             {education.map((entry) => (
               <div
-                class="tl-item"
+                class:list={['tl-item', { 'tl-early': entry.data.collapsed }]}
+                hidden={entry.data.collapsed}
                 data-start={yearOf(entry.data.start ?? entry.data.end)}
                 data-end={yearOf(entry.data.end)}
               >
@@ -110,6 +115,10 @@ const maxYear = Math.max(
               </div>
             ))}
           </div>
+          {/* Ends the axis. Sits here in the DOM so that on mobile (one column)
+              it lands right after the education cards; on desktop CSS places it
+              under the axis. */}
+          {hasEarly && <EarlyToggle />}
           <div class="tl-axis" aria-hidden="true" />
           <div class="tl-col tl-cert">
             {certificates.map((entry) => (
@@ -128,8 +137,14 @@ const maxYear = Math.max(
       <section>
         <h2>Education</h2>
         {education.map((entry) => (
-          <EducationEntry entry={entry} />
+          <div
+            class:list={['tl-item', { 'tl-early': entry.data.collapsed }]}
+            hidden={entry.data.collapsed}
+          >
+            <EducationEntry entry={entry} />
+          </div>
         ))}
+        {hasEarly && <EarlyToggle />}
       </section>
     )
   }
@@ -167,7 +182,8 @@ const maxYear = Math.max(
     // each card's top marks its end-year, its bottom marks its start-year.
     const points: { year: number; y: number }[] = [];
     const eduEndYears: number[] = [];
-    eduCol.querySelectorAll<HTMLElement>('.tl-item').forEach((item) => {
+    // Collapsed (hidden) entries have no box, so they stay out of the mapping.
+    eduCol.querySelectorAll<HTMLElement>('.tl-item:not([hidden])').forEach((item) => {
       const start = Number(item.dataset.start);
       const end = Number(item.dataset.end);
       const top = item.offsetTop;
@@ -238,6 +254,27 @@ const maxYear = Math.max(
       .forEach(layoutTimeline);
 
   run();
+
+  // The "+" that ends the timeline: reveals the pre-university entries, then
+  // re-lays out, since the education column just got taller.
+  document
+    .querySelectorAll<HTMLButtonElement>('.tl-more')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        button
+          .closest('section')
+          ?.querySelectorAll<HTMLElement>('.tl-early')
+          .forEach((item) => (item.hidden = !open));
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? '−' : '+';
+        const label = open ? 'Hide earlier education' : 'Show earlier education';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        run();
+      });
+    });
+
   // Fonts and images shift card heights after first paint.
   window.addEventListener('load', run);
   if (document.fonts?.ready) document.fonts.ready.then(run);

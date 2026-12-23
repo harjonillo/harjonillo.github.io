@@ -15,7 +15,7 @@ const { Content } = await render(entry);
   <div class="meta">{entry.data.start} — {entry.data.end}</div>
   <div>
     <h3>{entry.data.institution}</h3>
-    <p class="role">{entry.data.credential}</p>
+    {entry.data.credential && <p class="role">{entry.data.credential}</p>}
     {/* Not .muted — the thesis is the point of the entry, so it reads at the
         same weight as the coursework list below it. */}
     <div class="edu-body">

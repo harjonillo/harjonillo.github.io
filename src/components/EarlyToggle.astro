@@ -1,0 +1,20 @@
+---
+// The "+" that ends the education timeline on /research. Clicking it reveals
+// the entries marked `collapsed: true` (high school and earlier); the click
+// handler lives with the timeline script in research.astro.
+---
+
+<button
+  type="button"
+  class="tl-more"
+  aria-expanded="false"
+  aria-label="Show earlier education"
+  title="Show earlier education"
+>+</button>
+{/* Without JS the button can't work, so show everything instead. */}
+<noscript>
+  <style>
+    .tl-early[hidden] { display: block !important; }
+    .tl-more { display: none !important; }
+  </style>
+</noscript>

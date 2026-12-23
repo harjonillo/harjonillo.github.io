@@ -79,7 +79,9 @@ const education = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/education' }),
   schema: z.object({
     institution: z.string(),
-    credential: z.string(),
+    // Optional: a school whose name already says what it was (a high school,
+    // a grade school) needs no second line.
+    credential: z.string().optional(),
     start: z.string(),
     end: z.string(), // or "present"
     order: z.number(), // manual sort
@@ -87,6 +89,9 @@ const education = defineCollection({
     // /research. The card stays deliberately short: summary + milestones +
     // links. The full detail lives in the body, rendered in the timeline.
     featured: z.boolean().default(false),
+    // Pre-university schooling: hidden on /research until the "+" that ends
+    // the timeline is clicked.
+    collapsed: z.boolean().default(false),
     summary: z.string().optional(), // card-only blurb; body is the timeline version
     adviser: z.string().optional(), // rendered on the card and in the timeline
     // Curated, not a transcript — keep it to the few that say something. `note`

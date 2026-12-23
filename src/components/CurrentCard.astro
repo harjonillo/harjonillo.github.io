@@ -12,7 +12,7 @@ const { institution, credential, start, end, summary, adviser, milestones, links
 
 {/* Deliberately short — the full detail lives in the Education timeline below. */}
 <Card>
-  <span class="meta">{credential} · {institution} · {start} — {end}</span>
+  <span class="meta">{credential && `${credential} · `}{institution} · {start} — {end}</span>
   {summary && <p style="margin-top:0.5rem;">{summary}</p>}
   {adviser && (
     <p class="muted" style="margin-top:0.6rem; font-size:0.9rem;">
