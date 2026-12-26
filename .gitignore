@@ -6,3 +6,6 @@ npm-debug.log*
 
 # Local design references (briefs, mockups); not part of the site
 design/
+
+# Papers downloaded in-sync with papers I list in the site
+papers/
