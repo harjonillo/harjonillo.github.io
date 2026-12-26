@@ -58,7 +58,7 @@ also update this document with links to those.
  
 **Reading**
  
-- [ ] Aswamenakul, Marghetis and Smaldino (2026), ["Speed-quality trade-offs shape the structure of decision-making collectives"](https://royalsocietypublishing.org/rsos/article/13/11/252103/484302/Speed-quality-trade-offs-shape-the-structure-of), Royal Society Open Science
+- [x] Aswamenakul, Marghetis and Smaldino (2026), ["Speed-quality trade-offs shape the structure of decision-making collectives"](https://royalsocietypublishing.org/rsos/article/13/11/252103/484302/Speed-quality-trade-offs-shape-the-structure-of), Royal Society Open Science
  
   *Theory. Why hierarchy or a flat structure arises.*
  
@@ -129,7 +129,7 @@ also update this document with links to those.
  
 **Reading**
  
-- [ ] Castellano, Fortunato and Loreto (2009), [“Statistical physics of social dynamics”](https://doi.org/10.1103/RevModPhys.81.591), Reviews of Modern Physics
+- [x] Castellano, Fortunato and Loreto (2009), [“Statistical physics of social dynamics”](https://doi.org/10.1103/RevModPhys.81.591), Reviews of Modern Physics
  
   *Map. The physics catalogue of opinion, cultural and language dynamics models.*
  
@@ -191,7 +191,7 @@ also update this document with links to those.
  
   Notes:
  
-* [ ] Memo: Smith, Guo and colleagues (November 2026), ["Inter-Agent Influence: Can AI Agents Persuade, Deceive, and Coerce Each Other?"](https://www.cooperativeai.com/post/inter-agent-influence-can-ai-agents-persuade-deceive-and-coerce-each-other), Cooperative AI Foundation blog. About 5 minutes
+* [x] Memo: Smith, Guo and colleagues (November 2026), ["Inter-Agent Influence: Can AI Agents Persuade, Deceive, and Coerce Each Other?"](https://www.cooperativeai.com/post/inter-agent-influence-can-ai-agents-persuade-deceive-and-coerce-each-other), Cooperative AI Foundation blog. About 5 minutes
  
   *Applied. A summary of their NeurIPS 2026 paper: six agent models against three overseer models, over 52,000 transcripts. Persuasion between AI agents.*
  
@@ -201,9 +201,9 @@ Gap: nothing on this list yet addresses why some beliefs are held as core truths
  
 ### 5. Attribution, accountability and credit
  
-> In any group, how can we keep those making the “wrong choice” (or any choice that keeps a group at a disadvantage) accountable? Similarly, how can we give credit? Especially in collective settings with multiple steps involved in arriving at a decision. In any society that has some sort of reward model, be it academia or public service or industry, this is important in making sure people get the credit (or punishment) they deserve.
+> In any group, how can we keep those making the “wrong choice” (or any choice that keeps a group at a disadvantage) accountable? Similarly, how can we give credit? Especially in collective settings with multiple steps involved in arriving at a decision. In any society that has some sort of reward model, be it academia or public service or industry, this is important in making sure people get the credit (or consequence) they deserve.
 >
-> What does this mean when AI is involved, which is trained on humanity's work thus far, with some data acquired illegally?
+> What does this mean when AI is involved, which is trained on probably all of humanity's work thus far?
  
 **Reading**
  
@@ -341,7 +341,7 @@ Gap: the legal status of training data is being settled in court cases and repor
   *Map. The general statement of the sugar and fat example.*
  
   Notes:
-- [ ] Brady, Jackson, Lindström and Crockett (2023), ["Algorithm-mediated social learning in online social networks"](https://doi.org/10.1016/j.tics.2023.06.008), Trends in Cognitive Sciences
+- [x] Brady, Jackson, Lindström and Crockett (2023), ["Algorithm-mediated social learning in online social networks"](https://doi.org/10.1016/j.tics.2023.06.008), Trends in Cognitive Sciences
  
   *Map. Digital environments: the same mismatch argument applied to engagement algorithms and social learning.*
  
